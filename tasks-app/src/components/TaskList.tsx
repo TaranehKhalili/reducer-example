@@ -4,9 +4,13 @@ import type { TaskType } from "../App";
 export default function TaskList({
   tasks,
   onEditTask,
+  onDeleteTask,
+  onToggleTask,
 }: {
   tasks: TaskType[];
   onEditTask: (editedTask: TaskType) => void;
+  onDeleteTask: (id: string) => void;
+  onToggleTask: (id: string) => void;
 }) {
   return (
     <ul>
@@ -15,6 +19,8 @@ export default function TaskList({
           key={task.id}
           task={task}
           onEditTask={onEditTask}
+          onDeleteTask={onDeleteTask}
+          onToggleTask={onToggleTask}
         />
       ))}
     </ul>
@@ -24,9 +30,13 @@ export default function TaskList({
 function TaskItem({
   task,
   onEditTask,
+  onDeleteTask,
+  onToggleTask,
 }: {
   task: TaskType;
   onEditTask: (editedTask: TaskType) => void;
+  onDeleteTask: (id: string) => void;
+  onToggleTask: (id: string) => void;
 }) {
   const [isEditing, setIsEditing] = useState(false);
   const [tempText, setTempText] = useState("");
@@ -69,7 +79,7 @@ function TaskItem({
       <input 
         type="checkbox" 
         checked={task.isCompleted} 
-        onChange={() => onEditTask({ ...task, isCompleted: !task.isCompleted })} 
+        onChange={() => onToggleTask(task.id)} 
       />
       
       {isEditing ? (
@@ -93,23 +103,40 @@ function TaskItem({
           </button>
         </>
       ) : (
-        <button 
-          type="button"
-          onClick={handleStartEdit}
-          style={{ 
-            background: 'none', 
-            border: 'none', 
-            padding: 0, 
-            cursor: 'pointer', 
-            textAlign: 'left',
-            fontSize: 'inherit',
-            fontFamily: 'inherit',
-            color: 'inherit'
-          }}
-          title="Click to edit"
-        >
-          {task.text}
-        </button>
+        <>
+          <button 
+            type="button"
+            onClick={handleStartEdit}
+            style={{ 
+              background: 'none', 
+              border: 'none', 
+              padding: 0, 
+              cursor: 'pointer', 
+              textAlign: 'left',
+              fontSize: 'inherit',
+              fontFamily: 'inherit',
+              color: 'inherit'
+            }}
+            title="Click to edit"
+          >
+            {task.text}
+          </button>
+          <button 
+            type="button" 
+            onClick={() => onDeleteTask(task.id)}
+            style={{ 
+              background: '#ff6b6b', 
+              border: 'none', 
+              padding: '4px 8px', 
+              cursor: 'pointer',
+              color: 'white',
+              borderRadius: '4px',
+              marginLeft: '8px'
+            }}
+          >
+            Delete
+          </button>
+        </>
       )}
     </li>
   );
